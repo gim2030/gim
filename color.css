@@ -1,0 +1,475 @@
+:root {
+    --bg-deep: #06180e;
+    --bg-mid: #0f3822;
+    --bg-light: #1e5c38;
+    --gold-main: #f5b041;
+    --gold-glow: #ffd166;
+    --leaf-bright: #48b068;
+    --text-cream: #fdf6e3;
+    --danger: #ff6b6b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    background: radial-gradient(circle at 50% 25%, #236b40 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+    color: var(--text-cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Lienzo de luciérnagas y polvareda (encima de la escena para que el polvo cubra el impacto) */
+#fireflies {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+}
+
+.sunbeams {
+    position: fixed;
+    top: -20%;
+    left: 10%;
+    width: 120%;
+    height: 140%;
+    background: linear-gradient(
+        115deg,
+        rgba(255, 223, 128, 0) 20%,
+        rgba(255, 223, 128, 0.08) 35%,
+        rgba(255, 223, 128, 0.02) 50%,
+        rgba(255, 223, 128, 0.07) 65%,
+        rgba(255, 223, 128, 0) 80%
+    );
+    pointer-events: none;
+    z-index: 1;
+    animation: sunShift 12s ease-in-out infinite alternate;
+}
+
+@keyframes sunShift {
+    0% { transform: translateX(-3%) rotate(-1deg); opacity: 0.7; }
+    100% { transform: translateX(3%) rotate(1deg); opacity: 1; }
+}
+
+.jungle-canopy {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.jungle-floor {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.vines-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.vine {
+    position: absolute;
+    top: -10px;
+    width: 110px;
+    height: 420px;
+    transform-origin: top center;
+}
+
+.vine-left {
+    left: 4%;
+    animation: sway 6s ease-in-out infinite alternate;
+}
+
+.vine-right {
+    right: 4%;
+    animation: sway 7.5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes sway {
+    0% { transform: rotate(-4deg); }
+    100% { transform: rotate(4deg); }
+}
+
+/* =========================================================
+   ESCENA INTRO: MONTAÑA Y MONO BALANCEÁNDOSE EN LIANA
+   ========================================================= */
+.intro-stage {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.temple-mountain {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: clamp(220px, 32vw, 400px);
+    height: 75vh;
+    transform-origin: bottom left;
+}
+
+.mountain-hit {
+    animation: mountainTremor 0.45s ease-out;
+}
+
+@keyframes mountainTremor {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-10px, 3px); }
+    45% { transform: translate(8px, -2px); }
+    70% { transform: translate(-5px, 1px); }
+}
+
+.monkey-swing-pivot {
+    position: absolute;
+    top: -20px;
+    left: 38%;
+    width: 220px;
+    height: 460px;
+    transform-origin: top center;
+    opacity: 0;
+}
+
+.monkey-vine-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Animación principal del balanceo, choque y caída */
+.play-monkey-crash {
+    animation: monkeySwingCrash 2.2s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+}
+
+@keyframes monkeySwingCrash {
+    0% {
+        opacity: 1;
+        transform: translateX(48vw) rotate(-52deg);
+    }
+    46% {
+        opacity: 1;
+        transform: translateX(-14vw) rotate(28deg);
+    }
+    /* Momento exacto del impacto contra la montaña */
+    50% {
+        opacity: 1;
+        transform: translateX(-16vw) rotate(32deg) scaleX(0.75) scaleY(1.2);
+    }
+    56% {
+        opacity: 1;
+        transform: translateX(-11vw) rotate(16deg) scaleX(1.12) scaleY(0.9);
+    }
+    75% {
+        opacity: 1;
+        transform: translateX(-9vw) translateY(140px) rotate(6deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-9vw) translateY(380px) rotate(-12deg);
+    }
+}
+
+/* =========================================================
+   TARJETA DE LOGIN Y APARICIÓN TRAS LA POLVAREDA
+   ========================================================= */
+.login-wrapper {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+}
+
+.card-hidden-intro {
+    opacity: 0;
+    transform: scale(0.65) translateY(30px);
+    pointer-events: none;
+}
+
+.card-emerge {
+    animation: emergeFromDust 0.85s cubic-bezier(0.18, 1.25, 0.4, 1) forwards;
+    pointer-events: auto;
+}
+
+@keyframes emergeFromDust {
+    0% {
+        opacity: 0;
+        transform: scale(0.6) translateY(35px);
+        filter: blur(8px);
+    }
+    65% {
+        opacity: 1;
+        transform: scale(1.03) translateY(-4px);
+        filter: blur(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+    }
+}
+
+.jungle-card, .welcome-panel {
+    position: relative;
+    background: linear-gradient(160deg, rgba(16, 48, 30, 0.88), rgba(8, 28, 17, 0.94));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(245, 176, 65, 0.45);
+    border-radius: 24px;
+    padding: 36px 30px;
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        inset 0 0 25px rgba(72, 176, 104, 0.15);
+    text-align: center;
+}
+
+.replay-btn {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(245, 176, 65, 0.4);
+    background: rgba(5, 20, 12, 0.6);
+    color: var(--gold-glow);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.replay-btn:hover {
+    transform: rotate(-180deg) scale(1.1);
+    background: rgba(245, 176, 65, 0.2);
+}
+
+.emblem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 10px rgba(245, 176, 65, 0.4));
+}
+
+.title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: var(--gold-main);
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 0.92rem;
+    color: #b7d8c2;
+    margin-bottom: 26px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gold-glow);
+    margin-bottom: 6px;
+    padding-left: 4px;
+}
+
+.input-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(5, 20, 12, 0.75);
+    border: 1.5px solid rgba(72, 176, 104, 0.4);
+    border-radius: 14px;
+    transition: all 0.25s ease;
+}
+
+.input-field:focus-within {
+    border-color: var(--gold-main);
+    box-shadow: 0 0 14px rgba(245, 176, 65, 0.35);
+    background: rgba(8, 28, 17, 0.9);
+}
+
+.input-field .icon {
+    padding-left: 14px;
+    font-size: 1.1rem;
+    user-select: none;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 13px 14px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-cream);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.input-field input::placeholder {
+    color: rgba(183, 216, 194, 0.4);
+}
+
+.eye-btn {
+    background: none;
+    border: none;
+    color: #b7d8c2;
+    padding-right: 14px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+}
+
+.eye-btn:hover {
+    transform: scale(1.15);
+}
+
+.btn-jungle {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f5b041 0%, #d68910 100%);
+    color: #142618;
+    font-family: 'Cinzel Decorative', cursive;
+    font-weight: 900;
+    font-size: 1.05rem;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(214, 137, 16, 0.45);
+    transition: all 0.25s ease;
+}
+
+.btn-jungle:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #ffd166 0%, #f5b041 100%);
+    box-shadow: 0 10px 25px rgba(245, 176, 65, 0.65);
+}
+
+.btn-jungle:active {
+    transform: translateY(1px);
+}
+
+.status-message {
+    min-height: 22px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+.status-error {
+    color: var(--danger);
+}
+
+.status-success {
+    color: #58d68d;
+}
+
+.shake {
+    animation: shakeAnim 0.4s ease-in-out;
+}
+
+@keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+.credentials-hint {
+    margin-top: 22px;
+    font-size: 0.82rem;
+    color: #9ec4ac;
+}
+
+.credentials-hint summary {
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s;
+}
+
+.credentials-hint summary:hover {
+    color: var(--gold-glow);
+}
+
+.hint-box {
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 10px;
+    border: 1px dashed rgba(245, 176, 65, 0.35);
+    line-height: 1.6;
+}
+
+.hint-box code {
+    background: rgba(72, 176, 104, 0.2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--gold-glow);
+}
+
+.hidden {
+    display: none;
+}
+
+.trophy-icon {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+    animation: floatIcon 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes floatIcon {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+}
+
+.welcome-panel h2 {
+    font-family: 'Cinzel Decorative', cursive;
+    color: var(--gold-main);
+    margin-bottom: 12px;
+}
+
+.welcome-panel p {
+    color: #d4ebd9;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.btn-exit {
+    background: linear-gradient(135deg, #2d7a47 0%, #1b4d2e 100%);
+    color: var(--text-cream);
+    box-shadow: 0 6px 20px rgba(27, 77, 46, 0.5);
+}
+
+.btn-exit:hover {
+    background: linear-gradient(135deg, #3b9458 0%, #2d7a47 100%);
+}

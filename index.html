@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso a la Selva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="color.css">
+</head>
+<body>
+    <!-- Lienzo para luciérnagas y polvareda del impacto -->
+    <canvas id="fireflies"></canvas>
+
+    <!-- Rayos de sol filtrándose entre los árboles -->
+    <div class="sunbeams"></div>
+
+    <!-- Capas vectoriales de follaje superior -->
+    <svg class="jungle-canopy" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#071e12" d="M0,0 L1440,0 L1440,120 C1320,160 1200,80 1080,130 C960,180 840,70 720,110 C600,150 480,60 360,120 C240,180 120,90 0,140 Z"></path>
+        <path fill="#0d331f" opacity="0.85" d="M0,0 L1440,0 L1440,80 C1280,120 1120,40 960,90 C800,140 640,30 480,85 C320,140 160,50 0,95 Z"></path>
+    </svg>
+
+    <!-- Lianas colgantes decorativas -->
+    <div class="vines-container">
+        <svg class="vine vine-left" viewBox="0 0 100 400">
+            <path d="M20,0 Q45,100 15,200 T30,380" stroke="#1b4d2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="32" cy="80" rx="14" ry="7" transform="rotate(25 32 80)" fill="#2d7a47"/>
+            <ellipse cx="12" cy="150" rx="15" ry="7" transform="rotate(-30 12 150)" fill="#3b9458"/>
+            <ellipse cx="30" cy="240" rx="14" ry="7" transform="rotate(20 30 240)" fill="#2d7a47"/>
+            <ellipse cx="18" cy="310" rx="12" ry="6" transform="rotate(-25 18 310)" fill="#48b068"/>
+        </svg>
+
+        <svg class="vine vine-right" viewBox="0 0 100 400">
+            <path d="M80,0 Q55,110 85,220 T65,390" stroke="#1b4d2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="68" cy="70" rx="14" ry="7" transform="rotate(-25 68 70)" fill="#2d7a47"/>
+            <ellipse cx="86" cy="160" rx="15" ry="7" transform="rotate(30 86 160)" fill="#3b9458"/>
+            <ellipse cx="66" cy="250" rx="14" ry="7" transform="rotate(-20 66 250)" fill="#2d7a47"/>
+            <ellipse cx="78" cy="330" rx="12" ry="6" transform="rotate(25 78 330)" fill="#48b068"/>
+        </svg>
+    </div>
+
+    <!-- ESCENA DE INTRODUCCIÓN: MONTAÑA + MONO EN LIANA -->
+    <div class="intro-stage" id="introStage">
+        <!-- Montaña rocosa a la izquierda -->
+        <svg class="temple-mountain" id="templeMountain" viewBox="0 0 360 520" preserveAspectRatio="xMinYMax meet">
+            <!-- Cuerpo principal de la montaña -->
+            <path d="M-20,520 L-20,110 Q70,120 130,210 Q190,290 245,380 Q295,455 340,520 Z" fill="#2c3531"/>
+            <!-- Cara iluminada -->
+            <path d="M90,170 Q135,215 185,295 Q235,375 310,520 L215,520 Q160,390 110,290 Z" fill="#3f4d47"/>
+            <!-- Grietas y textura rocosa -->
+            <path d="M65,240 L115,270 L95,310 M140,330 L185,365 L165,415" stroke="#1d2421" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <!-- Musgo y enredaderas sobre la roca -->
+            <path d="M-10,120 Q55,135 110,195 Q85,215 45,195 Q10,185 -10,190 Z" fill="#1e5c38"/>
+            <path d="M125,215 Q165,250 190,295 Q160,305 140,280 Z" fill="#2d7a47"/>
+        </svg>
+
+        <!-- Liana con Mono animado -->
+        <div class="monkey-swing-pivot" id="monkeySwing">
+            <svg class="monkey-vine-svg" viewBox="0 0 220 460">
+                <!-- Liana larga -->
+                <path d="M110,0 Q122,140 108,295" stroke="#2d7a47" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <ellipse cx="118" cy="90" rx="14" ry="7" transform="rotate(25 118 90)" fill="#48b068"/>
+                <ellipse cx="104" cy="180" rx="14" ry="7" transform="rotate(-25 104 180)" fill="#3b9458"/>
+
+                <!-- Grupo del Mono estilo caricatura -->
+                <g class="monkey-body" id="monkeyCharacter" transform="translate(55, 265)">
+                    <!-- Cola enroscada -->
+                    <path d="M78,95 Q118,85 115,55 Q112,35 95,45 Q85,52 95,62" stroke="#5c3317" stroke-width="7" fill="none" stroke-linecap="round"/>
+                    <!-- Piernas -->
+                    <path d="M35,112 Q20,135 32,148" stroke="#5c3317" stroke-width="11" fill="none" stroke-linecap="round"/>
+                    <path d="M65,112 Q80,135 68,148" stroke="#5c3317" stroke-width="11" fill="none" stroke-linecap="round"/>
+                    <!-- Torso -->
+                    <ellipse cx="52" cy="88" rx="26" ry="32" fill="#6e3d1c"/>
+                    <ellipse cx="50" cy="90" rx="17" ry="22" fill="#d9a066"/>
+                    <!-- Brazos agarrando la liana -->
+                    <path d="M36,68 Q28,38 53,24" stroke="#5c3317" stroke-width="10" fill="none" stroke-linecap="round"/>
+                    <path d="M68,68 Q76,38 55,24" stroke="#5c3317" stroke-width="10" fill="none" stroke-linecap="round"/>
+                    <!-- Orejas -->
+                    <circle cx="22" cy="48" r="12" fill="#6e3d1c"/>
+                    <circle cx="22" cy="48" r="7" fill="#e6b37e"/>
+                    <circle cx="82" cy="48" r="12" fill="#6e3d1c"/>
+                    <circle cx="82" cy="48" r="7" fill="#e6b37e"/>
+                    <!-- Cabeza -->
+                    <circle cx="52" cy="48" r="25" fill="#6e3d1c"/>
+                    <!-- Mechón de pelo arriba -->
+                    <path d="M45,24 Q52,10 58,24 Q65,14 64,27" fill="#4a2710"/>
+                    <!-- Máscara facial clara -->
+                    <ellipse cx="44" cy="45" rx="11" ry="12" fill="#f0c493"/>
+                    <ellipse cx="60" cy="45" rx="11" ry="12" fill="#f0c493"/>
+                    <ellipse cx="52" cy="57" rx="17" ry="13" fill="#f0c493"/>
+                    <!-- Ojos expresivos -->
+                    <circle cx="44" cy="44" r="4.5" fill="#ffffff"/>
+                    <circle cx="60" cy="44" r="4.5" fill="#ffffff"/>
+                    <circle cx="42" cy="44" r="2.5" fill="#1a1a1a"/>
+                    <circle cx="58" cy="44" r="2.5" fill="#1a1a1a"/>
+                    <!-- Boca abierta divertida -->
+                    <ellipse cx="52" cy="60" rx="8" ry="5" fill="#7a1c1c"/>
+                    <path d="M47,62 Q52,65 57,62" fill="#ff7675"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal del Login -->
+    <main class="login-wrapper">
+        <div class="jungle-card card-hidden-intro" id="loginCard">
+            <!-- Botón discreto para repetir la animación del mono -->
+            <button type="button" id="btnReplayIntro" class="replay-btn" title="Repetir entrada del mono">↻</button>
+
+            <div class="emblem">
+                <svg viewBox="0 0 64 64" width="46" height="46">
+                    <circle cx="32" cy="32" r="28" fill="#173f29" stroke="#f5b041" stroke-width="2.5"/>
+                    <path d="M32 14 C22 24, 18 36, 32 50 C46 36, 42 24, 32 14 Z" fill="#48b068"/>
+                    <path d="M32 18 L32 48 M32 28 L24 22 M32 35 L40 29 M32 41 L25 36" stroke="#f5b041" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <h1 class="title">TEMPLO DE LA SELVA</h1>
+            <p class="subtitle">Ingresa las claves secretas de la espesura</p>
+
+            <form id="loginForm" novalidate>
+                <div class="input-group">
+                    <label for="usuario">Explorador</label>
+                    <div class="input-field">
+                        <span class="icon">🌿</span>
+                        <input type="text" id="usuario" placeholder="Ej: mowgli" autocomplete="off" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="clave">Contraseña Ancestral</label>
+                    <div class="input-field">
+                        <span class="icon">🗝️</span>
+                        <input type="password" id="clave" placeholder="••••••••" required>
+                        <button type="button" id="togglePassword" class="eye-btn" title="Mostrar/Ocultar clave">👁️</button>
+                    </div>
+                </div>
+
+                <div id="mensajeEstado" class="status-message"></div>
+
+                <button type="submit" class="btn-jungle" id="btnIngresar">
+                    <span>ADENTRARSE</span>
+                </button>
+            </form>
+
+            <div class="credentials-hint">
+                <details>
+                    <summary>¿Olvidaste las palabras mágicas?</summary>
+                    <div class="hint-box">
+                        <p><strong>Usuario:</strong> <code>mowgli</code> | <strong>Clave:</strong> <code>selva2026</code></p>
+                        <p><strong>Usuario:</strong> <code>baloo</code> | <strong>Clave:</strong> <code>vitalidad</code></p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- Panel de Bienvenida tras iniciar sesión -->
+        <div class="welcome-panel hidden" id="welcomePanel">
+            <div class="trophy-icon">👑</div>
+            <h2 id="welcomeTitle">¡Bienvenido!</h2>
+            <p id="welcomeText">Has cruzado las puertas del antiguo templo.</p>
+            <button type="button" id="btnSalir" class="btn-jungle btn-exit">SALIR DE LA SELVA</button>
+        </div>
+    </main>
+
+    <!-- Silueta inferior de helechos -->
+    <svg class="jungle-floor" viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path fill="#05160d" d="M0,160 L0,90 Q120,40 240,100 T480,85 T720,105 T960,80 T1200,100 T1440,75 L1440,160 Z"></path>
+    </svg>
+
+    <script src="accion.js"></script>
+</body>
+</html>
